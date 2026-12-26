@@ -1,6 +1,6 @@
 'use strict';
 /* Jembatan ke Rust (http_request, store_save, store_load) dan pengaturan lokal. */
-export const APP_VERSION = '0.1.1';
+export const APP_VERSION = '0.1.2';
 /** Server membandingkan app_version sebagai ANGKA (versionCode), bukan teks versi. Naikkan hanya bila server meminta (min_app). */
 export const APP_VERSION_CODE = 1;
 

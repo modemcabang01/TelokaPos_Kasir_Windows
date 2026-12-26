@@ -6,7 +6,7 @@ Satu aplikasi desktop dengan dua mode. Mode ditentukan peran akun di server Telo
 
 RT2 adalah klien dari **server Teloka yang sudah ada**. Harga, diskon, pajak, stok, dan batas kredit selalu dihitung server (Mobile API v1, `docs/MOBILE_API.md` di proyek Teloka). Tidak ada database di RT2 selain salinan master barang/pelanggan dan antrean transaksi (berkas JSON di folder data aplikasi).
 
-## Fitur versi 0.1.1
+## Fitur versi 0.1.2
 - Masuk (alamat server, kode cabang, pengguna, kata sandi), tes koneksi
 - Unduh master barang dan pelanggan bertahap, hanya bila berubah (hash manifest)
 - Cari barang (banyak kata, urutan bebas, scan barcode lewat Enter), filter kategori
@@ -30,6 +30,9 @@ cargo install tauri-cli --version "^2" --locked
 cargo tauri dev        # mode pengembangan
 cargo tauri build      # installer di src-tauri/target/release/bundle/nsis
 ```
+
+## Tanpa internet / tanpa browser
+Installer memakai `webviewInstallMode: offlineInstaller`: runtime WebView2 ikut di dalam installer (ukuran sekitar 130 MB lebih besar), jadi komputer tanpa internet dan tanpa Edge tetap bisa memasang dan menjalankan RT2. Pemasangan WebView2 berjalan senyap bila belum ada.
 
 ## HTTPS dan sertifikat lokal Caddy
 Verifikasi sertifikat **tidak pernah dimatikan**. Bila server Teloka memakai `tls internal` (CA lokal Caddy), pilih salah satu:
