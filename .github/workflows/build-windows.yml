@@ -1,0 +1,45 @@
+name: Build RT2 Windows x64
+
+on:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Pasang Tauri CLI
+        run: cargo install tauri-cli --version "^2" --locked
+
+      - name: Build installer (NSIS)
+        run: cargo tauri build --target x86_64-pc-windows-msvc
+
+      - name: Unggah hasil build
+        uses: actions/upload-artifact@v4
+        with:
+          name: RT2-windows-x64
+          path: |
+            src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe
+            src-tauri/target/x86_64-pc-windows-msvc/release/rt2.exe
+          if-no-files-found: error
+
+      - name: Rilis (hanya untuk tag v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe
