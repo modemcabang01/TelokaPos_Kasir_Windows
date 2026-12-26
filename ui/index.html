@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RT2 - Kasir dan Sales Teloka</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- Layar masuk -->
+<main id="login" hidden>
+  <form id="login-form" class="card login-card" autocomplete="off">
+    <h1>RT2 <small>Kasir dan Sales Teloka</small></h1>
+    <label>Alamat server <input id="l-server" placeholder="https://192.168.1.10" required></label>
+    <label>Kode cabang <small>(kosongkan untuk cabang utama)</small> <input id="l-branch" placeholder="mis. cahaya"></label>
+    <div class="row2">
+      <label>Nama pengguna <input id="l-user" required autocomplete="username"></label>
+      <label>Kata sandi <input id="l-pass" type="password" required autocomplete="current-password"></label>
+    </div>
+    <label>Nama perangkat <input id="l-device" placeholder="mis. Kasir 1"></label>
+    <details>
+      <summary>Sertifikat HTTPS</summary>
+      <label>Berkas CA (PEM), bila server memakai sertifikat lokal Caddy dan belum dipasang di Windows
+        <input id="l-ca" placeholder="C:\Teloka\root.crt"></label>
+      <p class="hint">Verifikasi sertifikat selalu aktif. Bila muncul galat sertifikat, pasang CA lokal Caddy di Windows atau isi jalur berkas PEM di atas.</p>
+    </details>
+    <p id="l-err" class="err" role="alert"></p>
+    <div class="actions">
+      <button type="button" id="l-ping">Tes koneksi</button>
+      <button type="submit" class="primary">Masuk</button>
+    </div>
+    <p class="hint" id="l-ver"></p>
+  </form>
+</main>
+
+<!-- Layar utama -->
+<div id="app" hidden>
+  <header id="top">
+    <strong class="brand">RT2</strong>
+    <span id="t-info" class="muted"></span>
+    <span id="t-shift" class="pill"></span>
+    <span class="spacer"></span>
+    <button id="b-sync" title="Unduh ulang barang dan pelanggan">Sinkron master</button>
+    <button id="b-queue" title="Transaksi yang belum terkirim">Antrean <b id="q-n">0</b></button>
+    <button id="b-shift" hidden>Shift</button>
+    <button id="b-set">Pengaturan</button>
+    <button id="b-out">Keluar</button>
+  </header>
+  <div id="work">
+    <section id="left" class="card">
+      <div class="searchbar">
+        <input id="q" placeholder="Cari nama / SKU / scan barcode, tekan Enter" autocomplete="off">
+        <button id="b-cust" title="Pilih pelanggan">Pelanggan: <b id="cust-name">Umum</b></button>
+      </div>
+      <div id="cats" class="chips"></div>
+      <div id="results"></div>
+      <p id="more-wrap" hidden><button id="b-more">Tampilkan lebih banyak</button></p>
+    </section>
+    <section id="right" class="card">
+      <h2>Keranjang <button id="b-clear" class="link">Kosongkan</button></h2>
+      <div id="cart"></div>
+      <div id="totals"></div>
+      <button id="b-pay" class="primary big" disabled>Bayar (F9)</button>
+    </section>
+  </div>
+</div>
+
+<!-- Dialog umum -->
+<dialog id="dlg"><form method="dialog" id="dlg-body"></form></dialog>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
