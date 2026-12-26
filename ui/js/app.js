@@ -1,5 +1,5 @@
 'use strict';
-import { APP_VERSION, inTauri, cfg, auth, saveCfg, saveAuth, clearAuth, baseUrl, mUrl, kUrl, call, bridge, fileLoad, fileSave } from './api.js';
+import { APP_VERSION, APP_VERSION_CODE, inTauri, cfg, auth, saveCfg, saveAuth, clearAuth, baseUrl, mUrl, kUrl, call, bridge, fileLoad, fileSave } from './api.js';
 import { $, h, clear, rp, qty as fmtQty, money, uuid, toast, dialog, closeDialog, confirmDlg, alertDlg, promptDlg } from './util.js';
 
 /* ---------------- keadaan ---------------- */
@@ -36,7 +36,7 @@ $('#login-form').addEventListener('submit', async (e) => {
   e.preventDefault(); readLoginCfg(); $('#l-err').textContent = '';
   const btn = e.submitter; if (btn) btn.disabled = true;
   try {
-    const d = await call('POST', mUrl('/auth/login'), { username: $('#l-user').value.trim(), password: $('#l-pass').value, device: cfg.device || 'RT2 Windows', app_version: APP_VERSION }, { token: null, timeout: 20 });
+    const d = await call('POST', mUrl('/auth/login'), { username: $('#l-user').value.trim(), password: $('#l-pass').value, device: cfg.device || 'RT2 Windows', app_version: APP_VERSION_CODE }, { token: null, timeout: 20 });
     auth.token = d.token; delete d.token; auth.boot = d; saveAuth(); $('#l-pass').value = '';
     await enterApp(true);
   } catch (err) { $('#l-err').textContent = err.status === 426 ? 'Versi RT2 terlalu lama untuk server ini. Perbarui aplikasi.' : err.message; }

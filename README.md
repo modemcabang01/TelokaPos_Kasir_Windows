@@ -6,7 +6,7 @@ Satu aplikasi desktop dengan dua mode. Mode ditentukan peran akun di server Telo
 
 RT2 adalah klien dari **server Teloka yang sudah ada**. Harga, diskon, pajak, stok, dan batas kredit selalu dihitung server (Mobile API v1, `docs/MOBILE_API.md` di proyek Teloka). Tidak ada database di RT2 selain salinan master barang/pelanggan dan antrean transaksi (berkas JSON di folder data aplikasi).
 
-## Fitur versi 0.1.0
+## Fitur versi 0.1.1
 - Masuk (alamat server, kode cabang, pengguna, kata sandi), tes koneksi
 - Unduh master barang dan pelanggan bertahap, hanya bila berubah (hash manifest)
 - Cari barang (banyak kata, urutan bebas, scan barcode lewat Enter), filter kategori

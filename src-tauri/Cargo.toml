@@ -1,6 +1,6 @@
 [package]
 name = "rt2"
-version = "0.1.0"
+version = "0.1.1"
 description = "RT2: kasir dan sales untuk server Teloka (Rust + Tauri 2)"
 edition = "2021"
 rust-version = "1.77"
